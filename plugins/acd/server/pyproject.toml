@@ -1,0 +1,46 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "acd-mcp"
+version = "0.1.0"
+description = "Serveur MCP local pour ACD Suite Expert, fondé sur acd-client"
+requires-python = ">=3.11"
+dependencies = [
+  "acd-client==0.1.0",
+  "keyring>=25,<26",
+  "mcp>=2.3,<3",
+  "pydantic>=2.8,<3",
+]
+
+[project.scripts]
+acd-mcp = "acd_mcp.cli:main"
+
+[dependency-groups]
+dev = [
+  "mypy>=1.11,<2",
+  "pytest>=8.3,<10",
+  "pytest-asyncio>=0.24",
+  "respx>=0.21,<1",
+  "ruff>=0.8,<1",
+]
+
+[tool.uv.sources]
+acd-client = { path = "vendor/acd_client-0.1.0-py3-none-any.whl" }
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/acd_mcp"]
+
+[tool.pytest.ini_options]
+addopts = "-ra --strict-markers"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["B", "E", "F", "I", "RUF", "SIM", "UP"]
+ignore = ["RUF001", "RUF002", "RUF003"]

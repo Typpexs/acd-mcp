@@ -1,0 +1,46 @@
+{
+  "name": "acd",
+  "version": "0.1.0",
+  "description": "Consulter et tenir les dossiers ACD Suite Expert depuis Claude : questions, écritures, lettrage, déplacement de lignes, GED, paniers.",
+  "author": { "name": "Typpexs" },
+  "userConfig": {
+    "base_url": {
+      "type": "string",
+      "title": "Adresse de l'API ACD",
+      "description": "Par exemple https://acd.mon-cabinet.example/cnx/api",
+      "default": ""
+    },
+    "username": {
+      "type": "string",
+      "title": "Identifiant ACD",
+      "description": "À laisser vide avec une clé API, ou si la connexion est dans le trousseau du poste",
+      "default": ""
+    },
+    "password": {
+      "type": "string",
+      "title": "Mot de passe ACD",
+      "description": "À laisser vide avec une clé API, ou si la connexion est dans le trousseau du poste",
+      "sensitive": true,
+      "default": ""
+    },
+    "api_key": {
+      "type": "string",
+      "title": "Clé API ACD",
+      "description": "À la place de l'identifiant et du mot de passe",
+      "sensitive": true,
+      "default": ""
+    },
+    "allow_writes": {
+      "type": "boolean",
+      "title": "Autoriser les écritures",
+      "description": "Écritures, lettrage, déplacement de lignes, création de comptes, dépôt de documents",
+      "default": true
+    },
+    "allow_deletes": {
+      "type": "boolean",
+      "title": "Autoriser les suppressions",
+      "description": "Suppression de documents de la GED et des paniers",
+      "default": false
+    }
+  }
+}

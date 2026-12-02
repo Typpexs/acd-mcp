@@ -1,0 +1,12 @@
+{
+  "name": "acd-mcp",
+  "description": "Plugins Claude pour ACD Suite Expert",
+  "owner": { "name": "Typpexs" },
+  "plugins": [
+    {
+      "name": "acd",
+      "source": "./plugins/acd",
+      "description": "Consulter et tenir les dossiers ACD Suite Expert depuis Claude"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "mcpServers": {
+    "acd": {
+      "command": "uv",
+      "args": [
+        "run",
+        "--quiet",
+        "--frozen",
+        "--no-dev",
+        "--project",
+        "${CLAUDE_PLUGIN_ROOT}/server",
+        "acd-mcp"
+      ],
+      "env": {
+        "UV_PROJECT_ENVIRONMENT": "${CLAUDE_PLUGIN_DATA}/venv",
+        "ACD_BASE_URL": "${user_config.base_url}",
+        "ACD_USERNAME": "${user_config.username}",
+        "ACD_PASSWORD": "${user_config.password}",
+        "ACD_API_KEY": "${user_config.api_key}",
+        "ACD_ALLOW_WRITES": "${user_config.allow_writes}",
+        "ACD_ALLOW_DELETES": "${user_config.allow_deletes}"
+      }
+    }
+  }
+}
