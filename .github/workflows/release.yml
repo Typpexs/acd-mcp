@@ -1,0 +1,45 @@
+name: Release
+
+# Un tag vX.Y.Z publie l'extension acd-X.Y.Z.mcpb dans une release GitHub.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Construire l'extension
+        run: python plugins/acd/server/build_mcpb.py
+
+      - name: Vérifier que le tag porte la version du code
+        run: |
+          test -f "dist/acd-${GITHUB_REF_NAME#v}.mcpb" || {
+            echo "Le tag $GITHUB_REF_NAME ne correspond pas à la version de pyproject.toml."
+            exit 1
+          }
+
+      - name: Publier la release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cat > notes.md <<'EOF'
+          Extension ACD pour l'application Claude de bureau (Mac, Windows).
+
+          1. Télécharger le fichier `.mcpb` ci-dessous.
+          2. L'ouvrir par un double-clic, ou le glisser dans Claude, Réglages, Extensions.
+          3. Remplir l'adresse de l'API ACD, puis identifiant et mot de passe, ou clé API.
+
+          Le fichier ne contient aucun identifiant. Pour Claude Code, voir le README.
+          EOF
+          gh release create "$GITHUB_REF_NAME" "dist/acd-${GITHUB_REF_NAME#v}.mcpb" \
+            --title "ACD $GITHUB_REF_NAME" --notes-file notes.md

@@ -9,7 +9,8 @@ la bibliothèque `acd-client` qu'il embarque.
 
 ## Installer dans l'application Claude (le plus simple)
 
-1. Récupérer le fichier `acd-<version>.mcpb` (voir « Construire l'extension » plus bas).
+1. Télécharger `acd-<version>.mcpb` dans la dernière release :
+   <https://github.com/Typpexs/acd-mcp/releases/latest> (il faut un accès au dépôt).
 2. L'ouvrir par un double-clic, ou le glisser dans l'application Claude de bureau
    (Réglages, Extensions).
 3. Remplir le formulaire : adresse de l'API, puis identifiant et mot de passe, ou clé API.
@@ -126,6 +127,12 @@ serveur, `acd-client` et `uv.lock`, sans aucun identifiant. Le manifeste est
 
 ## Nouvelle version
 
-Changer la même `version` dans `plugins/acd/server/pyproject.toml` et
-`plugins/acd/.claude-plugin/plugin.json` (le script refuse si elles diffèrent), puis reconstruire
-l'extension.
+1. Changer la même `version` dans `plugins/acd/server/pyproject.toml` et
+   `plugins/acd/.claude-plugin/plugin.json` (le script refuse si elles diffèrent).
+2. Commiter et pousser.
+3. Poser le tag correspondant et le pousser : GitHub construit l'extension et publie la release.
+
+   ```bash
+   git tag v0.2.0
+   git push origin v0.2.0
+   ```
