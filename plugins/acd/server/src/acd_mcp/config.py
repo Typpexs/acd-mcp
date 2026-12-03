@@ -25,8 +25,9 @@ _FALSE = {"0", "false", "no", "non", "off"}
 _PLACEHOLDER = re.compile(r"\$\{[\w.]+\}")
 
 HELP = (
-    "Connexion ACD non configurée. Dans Claude Code : `/plugin configure acd@acd-mcp`. "
-    "Ailleurs : lancer `acd-mcp configurer` une fois sur ce poste. Il faut l'adresse de l'API "
+    "Connexion ACD non configurée. Dans l'application Claude : réglages de l'extension ACD. "
+    "Dans Claude Code : `/plugin configure acd@acd-mcp`. Sinon : `acd-mcp configurer` une fois "
+    "sur ce poste. Il faut l'adresse de l'API "
     "(https://…/cnx/api), puis soit un identifiant et un mot de passe, soit une clé API."
 )
 

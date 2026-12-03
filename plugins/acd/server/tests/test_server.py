@@ -235,3 +235,16 @@ async def test_rejected_login_is_explained_without_the_secret(server: Any, fake:
     )
     failed, text = await call(server, "etat")
     assert failed and "identifiants" in text and "inventé" not in text
+
+
+async def test_extension_manifest_matches_the_server(server: Any) -> None:
+    root = Path(__file__).resolve().parents[1]
+    manifest = json.loads((root / "mcpb" / "manifest.json").read_text())
+    plugin = json.loads((root.parent / ".claude-plugin" / "plugin.json").read_text())
+    async with Client(server) as client:
+        names = [tool.name for tool in (await client.list_tools()).tools]
+    assert [tool["name"] for tool in manifest["tools"]] == names
+    assert set(manifest["user_config"]) == set(plugin["userConfig"])
+    for key, value in manifest["server"]["mcp_config"]["env"].items():
+        if "user_config" in value:
+            assert key == "ACD_" + value.removeprefix("${user_config.").removesuffix("}").upper()

@@ -1,0 +1,83 @@
+{
+  "manifest_version": "0.4",
+  "name": "acd",
+  "display_name": "ACD Suite Expert",
+  "version": "0.0.0",
+  "description": "Consulter et tenir les dossiers ACD Suite Expert : questions, écritures, lettrage, déplacement de lignes, GED, paniers.",
+  "long_description": "Chaque personne utilise son propre compte ACD, depuis son poste. Les écritures sont autorisées par défaut, les suppressions non ; les deux se règlent ici. La saisie, le lettrage et le déplacement de lignes sont contrôlés avant l'envoi, envoyés une seule fois, puis relus dans ACD.",
+  "author": { "name": "Typpexs" },
+  "server": {
+    "type": "uv",
+    "entry_point": "src/main.py",
+    "mcp_config": {
+      "command": "uv",
+      "args": ["run", "--quiet", "--frozen", "--no-dev", "--directory", "${__dirname}", "src/main.py"],
+      "env": {
+        "ACD_BASE_URL": "${user_config.base_url}",
+        "ACD_USERNAME": "${user_config.username}",
+        "ACD_PASSWORD": "${user_config.password}",
+        "ACD_API_KEY": "${user_config.api_key}",
+        "ACD_ALLOW_WRITES": "${user_config.allow_writes}",
+        "ACD_ALLOW_DELETES": "${user_config.allow_deletes}",
+        "ACD_DOWNLOAD_DIR": "${DOWNLOADS}/ACD"
+      }
+    }
+  },
+  "tools": [
+    { "name": "etat", "description": "Vérifie la connexion à ACD et les droits du plugin" },
+    { "name": "catalogue", "description": "Méthodes ACD disponibles et leurs arguments" },
+    { "name": "lire", "description": "Lire dans ACD : dossiers, grand livre, balances, comptes, GED, paniers" },
+    { "name": "ecrire", "description": "Écrire dans ACD avec une méthode d'acd-client" },
+    { "name": "supprimer", "description": "Supprimer des documents, si la configuration l'autorise" },
+    { "name": "saisir_ecriture", "description": "Écriture équilibrée, contrôlée puis relue" },
+    { "name": "lettrer", "description": "Lettrage contrôlé puis relu" },
+    { "name": "deplacer_lignes", "description": "Contre-passation, report sur le bon compte et lettrage" }
+  ],
+  "compatibility": {
+    "platforms": ["darwin", "win32"],
+    "runtimes": { "python": ">=3.11" }
+  },
+  "user_config": {
+    "base_url": {
+      "type": "string",
+      "title": "Adresse de l'API ACD",
+      "description": "Par exemple https://acd.mon-cabinet.example/cnx/api",
+      "required": true
+    },
+    "username": {
+      "type": "string",
+      "title": "Identifiant ACD",
+      "description": "À laisser vide avec une clé API",
+      "required": false,
+      "default": ""
+    },
+    "password": {
+      "type": "string",
+      "title": "Mot de passe ACD",
+      "description": "À laisser vide avec une clé API",
+      "sensitive": true,
+      "required": false,
+      "default": ""
+    },
+    "api_key": {
+      "type": "string",
+      "title": "Clé API ACD",
+      "description": "À la place de l'identifiant et du mot de passe",
+      "sensitive": true,
+      "required": false,
+      "default": ""
+    },
+    "allow_writes": {
+      "type": "boolean",
+      "title": "Autoriser les écritures",
+      "description": "Écritures, lettrage, déplacement de lignes, création de comptes, dépôt de documents",
+      "default": true
+    },
+    "allow_deletes": {
+      "type": "boolean",
+      "title": "Autoriser les suppressions",
+      "description": "Suppression de documents de la GED et des paniers",
+      "default": false
+    }
+  }
+}

@@ -7,7 +7,28 @@ comptes, GED, paniers.
 Le plugin ne dépend d'aucun autre service. Il appelle l'API ACD du cabinet depuis le poste, par
 la bibliothèque `acd-client` qu'il embarque.
 
-## Installer
+## Installer dans l'application Claude (le plus simple)
+
+1. Récupérer le fichier `acd-<version>.mcpb` (voir « Construire l'extension » plus bas).
+2. L'ouvrir par un double-clic, ou le glisser dans l'application Claude de bureau
+   (Réglages, Extensions).
+3. Remplir le formulaire : adresse de l'API, puis identifiant et mot de passe, ou clé API.
+   Mot de passe et clé API sont rangés dans le trousseau de l'ordinateur.
+4. Dans une conversation, demander par exemple « vérifie la connexion ACD ».
+
+L'application installe elle-même Python et les dépendances : rien à installer à la main, pas de
+terminal. Au premier lancement, la préparation peut prendre une minute.
+
+Ce qui change par rapport à Claude Code :
+
+- l'extension marche dans l'application de bureau (Mac, Windows), pas sur le web ni le mobile ;
+- un fichier téléchargé d'ACD (FEC, pièce) est rangé dans `Téléchargements/ACD` ; Claude n'y a
+  accès que si une extension de fichiers le lui permet ;
+- une nouvelle version s'installe en ouvrant le nouveau fichier `.mcpb`.
+
+Un administrateur d'organisation Claude peut bloquer les extensions : dans ce cas, voir avec lui.
+
+## Installer dans Claude Code
 
 Prérequis : accès à ce dépôt GitHub, [uv](https://docs.astral.sh/uv/) installé et visible dans le
 `PATH`, et un compte autorisé à utiliser l'API ACD.
@@ -93,5 +114,18 @@ Les tests n'appellent jamais ACD et n'utilisent que des données inventées.
 `8e1c4386d1dba5a57e1ec088c335aba5a98d2d40`. Pour le remplacer : construire la nouvelle roue
 (`uv build --wheel`), la déposer dans `vendor/`, ajuster `pyproject.toml`, puis `uv lock`.
 
-Une nouvelle version du plugin se publie en changeant `version` dans
-`plugins/acd/.claude-plugin/plugin.json`.
+## Construire l'extension
+
+```bash
+python3 plugins/acd/server/build_mcpb.py
+```
+
+Le fichier sort dans `dist/acd-<version>.mcpb`, à partager avec le cabinet. Il contient le code du
+serveur, `acd-client` et `uv.lock`, sans aucun identifiant. Le manifeste est
+`plugins/acd/server/mcpb/manifest.json` ; sa version est reprise de `pyproject.toml`.
+
+## Nouvelle version
+
+Changer la même `version` dans `plugins/acd/server/pyproject.toml` et
+`plugins/acd/.claude-plugin/plugin.json` (le script refuse si elles diffèrent), puis reconstruire
+l'extension.
