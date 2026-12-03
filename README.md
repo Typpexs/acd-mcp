@@ -11,8 +11,9 @@ la bibliothèque `acd-client` qu'il embarque.
 
 1. Télécharger `acd-<version>.mcpb` dans la dernière release :
    <https://github.com/Typpexs/acd-mcp/releases/latest> (il faut un accès au dépôt).
-2. L'ouvrir par un double-clic, ou le glisser dans l'application Claude de bureau
-   (Réglages, Extensions).
+2. Dans l'application Claude de bureau : Réglages, Application de bureau, « Gérer » à côté
+   d'Extensions (ou Réglages, Extensions dans l'ancienne présentation), puis Paramètres avancés,
+   section Extension Developer, « Install Extension… », et choisir le fichier.
 3. Remplir le formulaire : adresse de l'API, puis identifiant et mot de passe, ou clé API.
    Mot de passe et clé API sont rangés dans le trousseau de l'ordinateur.
 4. Dans une conversation, demander par exemple « vérifie la connexion ACD ».

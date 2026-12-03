@@ -36,7 +36,8 @@ jobs:
           Extension ACD pour l'application Claude de bureau (Mac, Windows).
 
           1. Télécharger le fichier `.mcpb` ci-dessous.
-          2. L'ouvrir par un double-clic, ou le glisser dans Claude, Réglages, Extensions.
+          2. Dans Claude : Réglages, Application de bureau, « Gérer » à côté d'Extensions,
+             Paramètres avancés, Extension Developer, « Install Extension… ».
           3. Remplir l'adresse de l'API ACD, puis identifiant et mot de passe, ou clé API.
 
           Le fichier ne contient aucun identifiant. Pour Claude Code, voir le README.
